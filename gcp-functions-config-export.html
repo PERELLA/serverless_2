@@ -7,9 +7,10 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0d1117; color: #e6edf3; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6; min-height: 100vh; padding: 32px; }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  .page { background: #0d1117; color: #e6edf3; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6; min-height: 100vh; padding: 32px; }
   .header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid #30363d; }
-  .gcp-badge { background: linear-gradient(135deg, #4285F4 0%, #34A853 100%); color: #fff; font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 11px; padding: 4px 10px; border-radius: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .gcp-badge { background: #1967d2; color: #fff; font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 11px; padding: 4px 10px; border-radius: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
   .header-meta { flex: 1; }
   .header-title { font-family: 'IBM Plex Sans', sans-serif; font-size: 18px; font-weight: 600; color: #e6edf3; }
   .header-sub { font-size: 11px; color: #8b949e; margin-top: 2px; }
@@ -39,20 +40,28 @@
   .finding-desc { color: #e6edf3; }
   .finding-remediation { color: #8b949e; font-size: 10px; line-height: 1.4; }
   .severity { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 3px; text-align: center; text-transform: uppercase; letter-spacing: 0.04em; align-self: start; }
-  .sev-critical { background: rgba(255,68,68,0.2); color: #ff4444; border: 1px solid rgba(255,68,68,0.4); }
+  .sev-critical { background: rgba(255,68,68,0.2); color: #ff6b6b; border: 1px solid rgba(255,68,68,0.4); }
   .sev-high { background: rgba(255,160,50,0.2); color: #FFA032; border: 1px solid rgba(255,160,50,0.4); }
   .sev-medium { background: rgba(210,153,34,0.2); color: #d29922; border: 1px solid rgba(210,153,34,0.4); }
   .sev-low { background: rgba(63,185,80,0.15); color: #3fb950; border: 1px solid rgba(63,185,80,0.3); }
   .framework-tags { display: flex; flex-wrap: wrap; gap: 4px; }
   .tag { font-size: 9px; font-weight: 500; padding: 1px 5px; border-radius: 2px; background: #1c2128; border: 1px solid #30363d; color: #8b949e; letter-spacing: 0.02em; }
+
+  /* Accessibility additions */
+  :focus-visible { outline: 2px solid #388bfd; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .card:hover { transform: none !important; }
+  }
 </style>
 </head>
 <body>
+<main class="page">
 
 <div class="header">
   <div class="gcp-badge">GCP</div>
   <div class="header-meta">
-    <div class="header-title">Cloud Function — Configuration Export</div>
+    <h1 class="header-title">Cloud Function — Configuration Export</h1>
     <div class="header-sub">Function: process-payments-v2 &nbsp;|&nbsp; Project: pci-prod-project &nbsp;|&nbsp; Region: us-central1 &nbsp;|&nbsp; Export: 2025-03-01T14:22:11Z</div>
   </div>
   <div class="legend">
@@ -63,7 +72,7 @@
 
 <!-- FUNCTION CONFIGURATION -->
 <div class="section">
-  <div class="section-label">Function Configuration</div>
+  <h2 class="section-label">Function Configuration</h2>
   <div class="code-block">
     <div class="code-block-header"><span>gcloud functions describe process-payments-v2 --region us-central1 --format json</span><span>JSON</span></div>
     <div class="code-inner">
@@ -86,7 +95,7 @@
 
 <!-- ENVIRONMENT VARIABLES -->
 <div class="section">
-  <div class="section-label">Environment Variables</div>
+  <h2 class="section-label">Environment Variables</h2>
   <div class="code-block">
     <div class="code-block-header"><span>gcloud functions describe process-payments-v2 --format "json(environmentVariables)"</span><span>JSON</span></div>
     <div class="code-inner">
@@ -105,7 +114,7 @@
 
 <!-- SERVICE ACCOUNT & IAM -->
 <div class="section">
-  <div class="section-label">Service Account &amp; IAM Bindings</div>
+  <h2 class="section-label">Service Account &amp; IAM Bindings</h2>
   <div class="code-block">
     <div class="code-block-header"><span>gcloud projects get-iam-policy pci-prod-project --flatten="bindings[].members" --filter="bindings.members:serviceAccount:process-payments-v2@..."</span><span>YAML</span></div>
     <div class="code-inner">
@@ -123,7 +132,7 @@
 
 <!-- CLOUD AUDIT LOGS (NEW) -->
 <div class="section">
-  <div class="section-label">Cloud Audit Logs Configuration</div>
+  <h2 class="section-label">Cloud Audit Logs Configuration</h2>
   <div class="code-block">
     <div class="code-block-header"><span>gcloud projects get-iam-policy pci-prod-project --format json | jq '.auditConfigs'</span><span>JSON</span></div>
     <div class="code-inner">
@@ -141,7 +150,7 @@
 
 <!-- IAM RECOMMENDER -->
 <div class="section">
-  <div class="section-label">IAM Recommender Output</div>
+  <h2 class="section-label">IAM Recommender Output</h2>
   <div class="code-block">
     <div class="code-block-header"><span>gcloud recommender recommendations list --recommender=google.iam.policy.Recommender --project=pci-prod-project --format json</span><span>JSON</span></div>
     <div class="code-inner">
@@ -237,5 +246,6 @@
   </div>
 
 </div>
+</main>
 </body>
 </html>

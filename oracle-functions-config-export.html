@@ -22,16 +22,8 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 13px;
-    line-height: 1.6;
-    padding: 32px;
-    min-height: 100vh;
-  }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  .page { background: var(--bg); color: var(--text); font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6; padding: 32px; min-height: 100vh; }
 
   .header {
     display: flex;
@@ -199,7 +191,7 @@
     align-self: start;
   }
 
-  .sev-critical { background: rgba(255,68,68,0.2); color: #ff4444; border: 1px solid rgba(255,68,68,0.4); }
+  .sev-critical { background: rgba(255,68,68,0.2); color: #ff6b6b; border: 1px solid rgba(255,68,68,0.4); }
   .sev-high { background: rgba(255,160,50,0.2); color: #FFA032; border: 1px solid rgba(255,160,50,0.4); }
   .sev-medium { background: rgba(210,153,34,0.2); color: #d29922; border: 1px solid rgba(210,153,34,0.4); }
 
@@ -214,14 +206,22 @@
     border: 1px solid var(--border);
     color: var(--muted);
   }
+
+  /* Accessibility additions */
+  :focus-visible { outline: 2px solid #388bfd; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .card:hover { transform: none !important; }
+  }
 </style>
 </head>
 <body>
+<main class="page">
 
 <div class="header">
   <div class="oracle-badge">Oracle</div>
   <div class="header-meta">
-    <div class="header-title">OCI Function — Configuration Export</div>
+    <h1 class="header-title">OCI Function — Configuration Export</h1>
     <div class="header-sub">Function: inventory-sync-fn &nbsp;|&nbsp; Application: inventory-app-prod &nbsp;|&nbsp; Compartment: prod-compartment &nbsp;|&nbsp; Export: 2025-03-01T14:22:11Z</div>
   </div>
   <div class="legend">
@@ -232,7 +232,7 @@
 
 <!-- FUNCTION CONFIGURATION -->
 <div class="section">
-  <div class="section-label">Function Configuration</div>
+  <h2 class="section-label">Function Configuration</h2>
   <div class="code-block">
     <div class="code-block-header">
       <span>oci fn function get --function-id ocid1.fnfunc.oc1.iad.aaaa... | jq .</span>
@@ -255,7 +255,7 @@
 
 <!-- FUNCTION CONFIG / ENVIRONMENT VARIABLES -->
 <div class="section">
-  <div class="section-label">Function Configuration Variables (Environment)</div>
+  <h2 class="section-label">Function Configuration Variables (Environment)</h2>
   <div class="code-block">
     <div class="code-block-header">
       <span>oci fn function get --function-id ocid1.fnfunc... --query "data.config"</span>
@@ -277,7 +277,7 @@
 
 <!-- DYNAMIC GROUP & POLICY -->
 <div class="section">
-  <div class="section-label">Dynamic Group Membership &amp; IAM Policies</div>
+  <h2 class="section-label">Dynamic Group Membership &amp; IAM Policies</h2>
   <div class="code-block">
     <div class="code-block-header">
       <span>oci iam dynamic-group get --dynamic-group-id ocid1.dynamicgroup... + oci iam policy list --compartment-id ocid1.compartment...</span>
@@ -299,7 +299,7 @@
 
 <!-- NETWORK / SECURITY LIST -->
 <div class="section">
-  <div class="section-label">VCN &amp; Security List Rules</div>
+  <h2 class="section-label">VCN &amp; Security List Rules</h2>
   <div class="code-block">
     <div class="code-block-header">
       <span>oci network security-list get --security-list-id ocid1.securitylist... | jq '.data["ingress-security-rules", "egress-security-rules"]'</span>
@@ -387,5 +387,6 @@
 
 </div>
 
+</main>
 </body>
 </html>
